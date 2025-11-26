@@ -4,7 +4,7 @@ namespace s21 {
 GameController::GameController(GameLoader* game_loader)
     : m_gameLoader{game_loader} {};
 
-GameController::~GameController() {};
+GameController::~GameController(){};
 
 void GameController::processGameInput(int key) {
   switch (key) {

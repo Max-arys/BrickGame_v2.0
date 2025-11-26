@@ -10,8 +10,8 @@
 START_TEST(test_field_initialization) {
   GameInfo_t game_state = updateCurrentState();
   ck_assert_ptr_nonnull(game_state.field);  // Проверяем наличие поля
-  ck_assert_int_eq(game_state.level, 1);    // Уровень изначально равен 1
-  ck_assert_int_eq(game_state.score, 0);    // Начальные очки равны нулю
+  ck_assert_int_eq(game_state.level, 1);  // Уровень изначально равен 1
+  ck_assert_int_eq(game_state.score, 0);  // Начальные очки равны нулю
 }
 END_TEST
 
@@ -23,7 +23,7 @@ START_TEST(test_block_rotation) {
   rotate_tetromino();  // поворачиваем фигуру
   ck_assert_int_eq(block->r_num, R1);  // должна была сменить позицию вращения
 
-  rotate_tetromino();  // ещё раз поворачиваем
+  rotate_tetromino();                  // ещё раз поворачиваем
   ck_assert_int_eq(block->r_num, R2);  // опять смена положения
 }
 END_TEST
@@ -37,7 +37,7 @@ START_TEST(test_block_movement) {
   move_block_left();  // сдвигаем фигуру влево
   ck_assert_int_eq(block->coord_x, 4);  // координата X должна уменьшиться
 
-  move_block_right();  // сдвигаем вправо
+  move_block_right();                   // сдвигаем вправо
   ck_assert_int_eq(block->coord_x, 5);  // возвращаемся обратно
 }
 END_TEST
@@ -95,11 +95,11 @@ START_TEST(test_attach_block) {
 
   GameInfo_t info = updateCurrentState();
 
-  //Проверяем, что блок зафиксировался
+  // Проверяем, что блок зафиксировался
   for (int i = 0; i < 4; ++i) {
     for (int j = 0; j < 4; ++j) {
-      //int c_y =
-      ck_assert_int_eq(info.field[old_block.coord_y + i][old_block.coord_x + j], old_block.block[i][j]);
+      ck_assert_int_eq(info.field[old_block.coord_y + i][old_block.coord_x + j],
+                       old_block.block[i][j]);
     }
   }
 }
@@ -113,7 +113,7 @@ START_TEST(test_consume_rows) {
   int** field = get_game_field();
 
   // Полностью заполняем последние 3 строки
-  for (int y = 0; y < 3; ++y){
+  for (int y = 0; y < 3; ++y) {
     for (int x = 0; x < FIELD_W; ++x) {
       field[FIELD_H - 1 - y][x] = 1;
     }
@@ -132,7 +132,8 @@ START_TEST(test_consume_rows) {
 
   // Проверьте удаление строки
   for (int x = 0; x < FIELD_W; ++x) {
-    ck_assert_int_eq(field[FIELD_H - 1][x], 0);  // Полная строка должна исчезнуть
+    ck_assert_int_eq(field[FIELD_H - 1][x],
+                     0);  // Полная строка должна исчезнуть
   }
 
   // Проверяем увеличение счёта
@@ -249,7 +250,7 @@ START_TEST(test_userInput_move) {
 
   ck_assert_int_eq(old_block_type, block->block_type);
   ck_assert_int_eq((old_r_num + 1) % 4, block->r_num);
-  const char **new_block = get_figure(old_block_type, (old_r_num + 1) % 4);
+  const char** new_block = get_figure(old_block_type, (old_r_num + 1) % 4);
   for (int i = 0; i < 4; ++i) {
     for (int j = 0; j < 4; ++j) {
       ck_assert_int_eq(new_block[i][j], block->block[i][j]);
@@ -303,13 +304,15 @@ START_TEST(test_terminate_game) {
 
   // Завершаем игру
   terminate_game();
-  ck_assert_int_eq(info->pause, Start_g);  // Игра должна завершиться и подготовиться заново
+  ck_assert_int_eq(info->pause,
+                   Start_g);  // Игра должна завершиться и подготовиться заново
 }
 END_TEST
 
 START_TEST(test_get_figure) {
   // Массивы фигур и направлений поворота
-  Figure figures[] = {I_figure, O_figure, S_figure, Z_figure, T_figure, L_figure, J_figure};
+  Figure figures[] = {I_figure, O_figure, S_figure, Z_figure,
+                      T_figure, L_figure, J_figure};
   Rotate_num rotations[] = {R0, R1, R2, R3};
 
   size_t num_figures = sizeof(figures) / sizeof(figures[0]);
@@ -344,7 +347,6 @@ Suite* test_tetris() {
   tcase_add_test(core_case, test_start_game);
   tcase_add_test(core_case, test_terminate_game);
   tcase_add_test(core_case, test_get_figure);
-
 
   suite_add_tcase(suite, core_case);
   return suite;

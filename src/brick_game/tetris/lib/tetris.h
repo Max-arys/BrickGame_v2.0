@@ -56,7 +56,7 @@ typedef enum { MOVE_LEFT = -1, MOVE_RIGHT = 1 } Offset;
 GameInfo_t *get_game_info();
 int **get_game_field();
 void update_level();
-void handle_user_input(const int* action, GameInfo_t* info);
+void handle_user_input(const int *action, GameInfo_t *info);
 void start_game();
 void terminate_game();
 
@@ -64,7 +64,7 @@ const char **get_figure(Figure f, Rotate_num r);
 
 Block_t *get_curr_block();
 Block_t *get_next_block();
-int* get_curr_action();
+int *get_curr_action();
 int **get_next_render_block();
 void generate_next_block();
 void move_block_left();
